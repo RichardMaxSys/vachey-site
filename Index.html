@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VACHEY — Avant-Garde Luxury Garments</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #050505;
+      --charcoal: #0d0d0d;
+      --gold-light: #f3d78a;
+      --gold-mid: #c9a24b;
+      --gold-dark: #8c6a24;
+    }
+    body {
+      background-color: var(--obsidian);
+      color: #f4f4f4;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cinzel', serif;
+    }
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f5df9c 0%, #c9a24b 50%, #9b762b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .border-gold-subtle {
+      border-color: rgba(201, 162, 75, 0.25);
+    }
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-luxury:hover {
+      background-color: #c9a24b;
+      color: #050505;
+      border-color: #f3d78a;
+      box-shadow: 0 0 28px rgba(201, 162, 75, 0.28);
+    }
+    .garment-card img {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .garment-card:hover img {
+      transform: scale(1.05);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #3a2e16; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c9a24b] selection:text-black">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="w-full bg-[#0b0b0b] border-b border-gold-subtle py-2 text-center text-[10px] tracking-[0.35em] uppercase text-[#c9a24b]">
+    Archive 01 — Sculpted Silhouette Collection • Complimentary Global Courier
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <nav class="hidden md:flex items-center space-x-10 text-[11px] tracking-[0.28em] uppercase text-neutral-300">
+        <a href="#collection" class="hover:text-[#c9a24b] transition">Collection</a>
+        <a href="#atelier" class="hover:text-[#c9a24b] transition">Atelier</a>
+        <a href="#manifesto" class="hover:text-[#c9a24b] transition">Philosophy</a>
+      </nav>
+
+      <!-- CENTER WORDMARK -->
+      <a href="#" class="text-xl md:text-2xl font-light tracking-[0.45em] text-gold-gradient uppercase">
+        VACHEY
+      </a>
+
+      <!-- RIGHT ACTIONS -->
+      <div class="flex items-center space-x-8 text-[11px] tracking-[0.25em] uppercase">
+        <button onclick="toggleCart()" class="flex items-center space-x-2 text-neutral-200 hover:text-[#c9a24b] transition">
+          <span>Bag</span>
+          <span id="cart-count" class="px-2 py-0.5 text-[10px] border border-gold-subtle text-[#c9a24b]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 py-20 border-b border-white/5">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,162,75,0.08)_0%,rgba(5,5,5,1)_68%)] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+      <!-- LOGO DISPLAY (Place your saved gold logo as vachey-logo.png in the same folder) -->
+      <div class="w-48 md:w-60 mb-6">
+        <img src="vachey-logo.png" alt="VACHEY Winged V Crest" class="w-full h-auto object-contain mx-auto drop-shadow-[0_10px_35px_rgba(201,162,75,0.2)]"
+             onerror="this.style.display='none'; document.getElementById('fallback-crest').style.display='block';" />
+        <!-- Crisp SVG Fallback if image isn't linked yet -->
+        <div id="fallback-crest" class="hidden py-6">
+          <svg class="w-24 h-24 mx-auto text-[#c9a24b]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 20 L50 85 L90 20 M25 25 L50 68 L75 25" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-[11px] tracking-[0.42em] uppercase text-[#c9a24b] mb-4">
+        Maison Vachey • Paris / Toronto
+      </p>
+      <h1 class="text-3xl md:text-5xl font-extralight tracking-[0.18em] uppercase text-white leading-tight mb-6">
+        Architectural Form.<br />Weightless Ascent.
+      </h1>
+      <p class="max-w-lg text-xs md:text-sm font-light text-neutral-400 leading-relaxed tracking-wider mb-10">
+        Heavyweight Japanese jersey, hand-finished structural outerwear, and sculptural gold-thread embroidery engineered for those who command space without noise.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#collection" class="btn-luxury px-10 py-4 text-[11px] tracking-[0.3em] uppercase text-[#f3d78a]">
+          Explore Archive 01
+        </a>
+        <a href="#atelier" class="px-10 py-4 text-[11px] tracking-[0.3em] uppercase text-neutral-400 hover:text-white border border-white/10 transition">
+          Bespoke Orders
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION GRID -->
+  <section id="collection" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-white/10">
+      <div>
+        <span class="text-[10px] tracking-[0.35em] uppercase text-[#c9a24b]">Seasonless Edition</span>
+        <h2 class="text-2xl md:text-3xl font-extralight tracking-[0.22em] uppercase mt-2">The Collection</h2>
+      </div>
+      <div class="flex space-x-6 mt-6 md:mt-0 text-[11px] tracking-[0.25em] uppercase text-neutral-400">
+        <button onclick="filterProducts('all')" class="filter-btn text-[#c9a24b]">All</button>
+        <button onclick="filterProducts('outerwear')" class="filter-btn hover:text-white">Outerwear</button>
+        <button onclick="filterProducts('essentials')" class="filter-btn hover:text-white">Heavy Jersey</button>
+        <button onclick="filterProducts('objects')" class="filter-btn hover:text-white">Objects</button>
+      </div>
+    </div>
+
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <!-- Products injected cleanly via JS below -->
+    </div>
+  </section>
+
+  <!-- ATELIER / BRAND PHILOSOPHY -->
+  <section id="manifesto" class="bg-[#090909] border-y border-white/5 py-28 px-6">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <div class="aspect-[4/5] bg-[#111] border border-gold-subtle overflow-hidden relative">
+        <img src="https://unsplash.com"
+             alt="Avant-garde monochrome tailoring" class="w-full h-full object-cover grayscale contrast-125 opacity-80" />
+        <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-2 border border-gold-subtle text-[10px] tracking-[0.3em] uppercase text-[#c9a24b]">
+          520 GSM Loopback & Bullion Crest
+        </div>
+      </div>
+      <div>
+        <span class="text-[10px] tracking-[0.38em] uppercase text-[#c9a24b]">The Crest & Craft</span>
+        <h3 class="text-2xl md:text-3xl font-extralight tracking-[0.18em] uppercase mt-3 mb-6 leading-snug">
+          Engineered Like Sculpture, Worn Like Armor.
+        </h3>
+        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+          Every VACHEY garment is cut with sharp architectural lines that echo the winged V emblem. We reject disposable seasonal trends in favor of numbered, small-batch runs featuring high-density satin embroidery and custom matte hardware.
+        </p>
+        <ul class="space-y-3 text-xs tracking-[0.2em] uppercase text-neutral-300 border-t border-white/10 pt-6">
+          <li class="flex justify-between"><span>Fabric Weight</span><span class="text-[#c9a24b]">480–560 GSM Organic Cotton</span></li>
+          <li class="flex justify-between"><span>Emblem Execution</span><span class="text-[#c9a24b]">Metallic Satin-Stitch & Foil</span></li>
+          <li class="flex justify-between"><span>Edition Size</span><span class="text-[#c9a24b]">Numbered Limited Run</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE CLIENTELE / NEWSLETTER -->
+  <section id="atelier" class="max-w-3xl mx-auto px-6 py-24 text-center">
+    <span class="text-[10px] tracking-[0.4em] uppercase text-[#c9a24b]">Private Access</span>
+    <h2 class="text-2xl md:text-3xl font-extralight tracking-[0.22em] uppercase mt-3 mb-4">
+      Enter the VACHEY Registry
+    </h2>
+    <p class="text-xs md:text-sm font-light text-neutral-400 tracking-wider mb-8">
+      Receive private invitations to capsule drops, atelier appointments, and numbered archive releases before public access.
+    </p>
+    <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row max-w-md mx-auto gap-3">
+      <input type="email" required placeholder="ENTER YOUR EMAIL"
+             class="flex-1 bg-[#0d0d0d] border border-white/15 px-5 py-4 text-xs tracking-[0.2em] text-white focus:outline-none focus:border-[#c9a24b]" />
+      <button type="submit" class="btn-luxury px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-[#f3d78a]">
+        Request Access
+      </button>
+    </form>
+    <p id="subscribe-msg" class="text-[11px] tracking-[0.25em] uppercase text-[#c9a24b] mt-4 hidden">
+      You are registered with Maison Vachey.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-14 px-6 bg-[#030303] text-[11px] tracking-[0.25em] uppercase text-neutral-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-gold-gradient text-base tracking-[0.45em]">VACHEY</div>
+      <div class="flex space-x-8">
+        <a href="#" class="hover:text-neutral-300">Shipping & Returns</a>
+        <a href="#" class="hover:text-neutral-300">Garment Care</a>
+        <a href="#" class="hover:text-neutral-300">Instagram</a>
+      </div>
+      <div>© 2026 VACHEY. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#090909] border-l border-gold-subtle p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+          <h3 class="text-sm tracking-[0.3em] uppercase text-[#c9a24b]">Your Selection</h3>
+          <button onclick="toggleCart()" class="text-xs tracking-[0.25em] uppercase text-neutral-400 hover:text-white">Close ✕</button>
+        </div>
+        <div id="cart-items" class="py-6 space-y-6 max-h-[60vh] overflow-y-auto">
+          <p class="text-xs tracking-[0.2em] uppercase text-neutral-500">Your bag is currently empty.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6">
+        <div class="flex justify-between text-xs tracking-[0.25em] uppercase mb-6">
+          <span class="text-neutral-400">Subtotal</span>
+          <span id="cart-total" class="text-white">$0 USD</span>
+        </div>
+        <button onclick="checkoutNotice()" class="w-full btn-luxury py-4 text-[11px] tracking-[0.32em] uppercase text-[#f3d78a]">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "V-Crest Boxy Heavy Tee",
+        category: "essentials",
+        price: 240,
+        detail: "520 GSM Obsidian Cotton • Gold Chest Embroidery",
+        image: "https://unsplash.com"
+      },
+      {
+        id: 2,
+        name: "Sculpted Wing Bomber",
+        category: "outerwear",
+        price: 890,
+        detail: "Japanese Matte Nylon • Back Gold Bullion Crest",
+        image: "https://unsplash.com"
+      },
+      {
+        id: 3,
+        name: "Architectural Structured Tote",
+        category: "objects",
+        price: 460,
+        detail: "Heavy Waxed Canvas & Full-Grain Calfskin Trim",
+        image: "https://unsplash.com"
+      },
+      {
+        id: 4,
+        name: "Monolith Drop-Shoulder Hoodie",
+        category: "essentials",
+        price: 380,
+        detail: "560 GSM Loopback Terry • Tonal Gold Sleeve Mark",
+        image: "https://unsplash.com"
+      },
+      {
+        id: 5,
+        name: "Draped Wool Trench Coat",
+        category: "outerwear",
+        price: 1250,
+        detail: "Italian Virgin Wool • Concealed Placket",
+        image: "https://unsplash.com"
+      },
+      {
+        id: 6,
+        name: "Vachey Atelier Cap",
+        category: "objects",
+        price: 165,
+        detail: "Brushed Bull Denim • 3D Gold Wing Embroidery",
+        image: "https://unsplash.com"
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(p => `
+        <div class="garment-card group bg-[#090909] border border-white/5 hover:border-gold-subtle transition duration-500 flex flex-col justify-between">
+          <div>
+            <div class="aspect-[4/5] overflow-hidden bg-[#111] relative">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover grayscale contrast-115" />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start gap-4">
+                <h3 class="text-xs tracking-[0.22em] uppercase text-white font-normal">${p.name}</h3>
+                <span class="text-xs tracking-[0.15em] text-[#c9a24b]">$${p.price}</span>
+              </div>
+              <p class="text-[11px] font-light text-neutral-500 mt-2 tracking-wider">${p.detail}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="addToCart(${p.id})" class="w-full py-3 border border-white/15 hover:border-[#c9a24b] hover:text-[#c9a24b] text-[10px] tracking-[0.3em] uppercase transition">
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('text-[#c9a24b]'));
+      event.target.classList.add('text-[#c9a24b]');
+      renderProducts(cat);
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').innerText = cart.length;
+      const container = document.getElementById('cart-items');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cart-total').innerText = `$${total} USD`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-xs tracking-[0.2em] uppercase text-neutral-500">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex justify-between items-center border-b border-white/10 pb-4">
+          <div>
+            <h4 class="text-xs tracking-[0.2em] uppercase text-white">${item.name}</h4>
+            <p class="text-[11px] text-[#c9a24b] mt-1">$${item.price} USD</p>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 hover:text-white">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = false) {
+      const drawer = document.getElementById('cart-drawer');
+      if (forceOpen) drawer.classList.remove('hidden');
+      else drawer.classList.toggle('hidden');
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('subscribe-msg').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function checkoutNotice() {
+      if (cart.length === 0) return;
+      alert("Connect Stripe or Shopify Buy Button here to accept live credit card & Apple Pay orders.");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
