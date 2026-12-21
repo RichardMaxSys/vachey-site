@@ -1,376 +1,72 @@
-
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VACHEY — Avant-Garde Luxury Garments</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --obsidian: #050505;
-      --charcoal: #0d0d0d;
-      --gold-light: #f3d78a;
-      --gold-mid: #c9a24b;
-      --gold-dark: #8c6a24;
-    }
-    body {
-      background-color: var(--obsidian);
-      color: #f4f4f4;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-    .font-editorial {
-      font-family: 'Cinzel', serif;
-    }
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #f5df9c 0%, #c9a24b 50%, #9b762b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .border-gold-subtle {
-      border-color: rgba(201, 162, 75, 0.25);
-    }
-    .btn-luxury {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(201, 162, 75, 0.55);
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-luxury:hover {
-      background-color: #c9a24b;
-      color: #050505;
-      border-color: #f3d78a;
-      box-shadow: 0 0 28px rgba(201, 162, 75, 0.28);
-    }
-    .garment-card img {
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .garment-card:hover img {
-      transform: scale(1.05);
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #3a2e16; }
-  </style>
-</head>
-<body class="antialiased selection:bg-[#c9a24b] selection:text-black">
-
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="w-full bg-[#0b0b0b] border-b border-gold-subtle py-2 text-center text-[10px] tracking-[0.35em] uppercase text-[#c9a24b]">
-    Archive 01 — Sculpted Silhouette Collection • Complimentary Global Courier
-  </div>
-
-  <!-- NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <nav class="hidden md:flex items-center space-x-10 text-[11px] tracking-[0.28em] uppercase text-neutral-300">
-        <a href="#collection" class="hover:text-[#c9a24b] transition">Collection</a>
-        <a href="#atelier" class="hover:text-[#c9a24b] transition">Atelier</a>
-        <a href="#manifesto" class="hover:text-[#c9a24b] transition">Philosophy</a>
-      </nav>
-
-      <!-- CENTER WORDMARK -->
-      <a href="#" class="text-xl md:text-2xl font-light tracking-[0.45em] text-gold-gradient uppercase">
-        VACHEY
-      </a>
-
-      <!-- RIGHT ACTIONS -->
-      <div class="flex items-center space-x-8 text-[11px] tracking-[0.25em] uppercase">
-        <button onclick="toggleCart()" class="flex items-center space-x-2 text-neutral-200 hover:text-[#c9a24b] transition">
-          <span>Bag</span>
-          <span id="cart-count" class="px-2 py-0.5 text-[10px] border border-gold-subtle text-[#c9a24b]">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 py-20 border-b border-white/5">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,162,75,0.08)_0%,rgba(5,5,5,1)_68%)] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-      <!-- LOGO DISPLAY (Place your saved gold logo as vachey-logo.png in the same folder) -->
-      <div class="w-48 md:w-60 mb-6">
-        <img src="vachey-logo.png" alt="VACHEY Winged V Crest" class="w-full h-auto object-contain mx-auto drop-shadow-[0_10px_35px_rgba(201,162,75,0.2)]"
-             onerror="this.style.display='none'; document.getElementById('fallback-crest').style.display='block';" />
-        <!-- Crisp SVG Fallback if image isn't linked yet -->
-        <div id="fallback-crest" class="hidden py-6">
-          <svg class="w-24 h-24 mx-auto text-[#c9a24b]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10 20 L50 85 L90 20 M25 25 L50 68 L75 25" />
-          </svg>
-        </div>
-      </div>
-
-      <p class="text-[11px] tracking-[0.42em] uppercase text-[#c9a24b] mb-4">
-        Maison Vachey • Paris / Toronto
-      </p>
-      <h1 class="text-3xl md:text-5xl font-extralight tracking-[0.18em] uppercase text-white leading-tight mb-6">
-        Architectural Form.<br />Weightless Ascent.
-      </h1>
-      <p class="max-w-lg text-xs md:text-sm font-light text-neutral-400 leading-relaxed tracking-wider mb-10">
-        Heavyweight Japanese jersey, hand-finished structural outerwear, and sculptural gold-thread embroidery engineered for those who command space without noise.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4">
-        <a href="#collection" class="btn-luxury px-10 py-4 text-[11px] tracking-[0.3em] uppercase text-[#f3d78a]">
-          Explore Archive 01
-        </a>
-        <a href="#atelier" class="px-10 py-4 text-[11px] tracking-[0.3em] uppercase text-neutral-400 hover:text-white border border-white/10 transition">
-          Bespoke Orders
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COLLECTION GRID -->
-  <section id="collection" class="max-w-7xl mx-auto px-6 py-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-white/10">
-      <div>
-        <span class="text-[10px] tracking-[0.35em] uppercase text-[#c9a24b]">Seasonless Edition</span>
-        <h2 class="text-2xl md:text-3xl font-extralight tracking-[0.22em] uppercase mt-2">The Collection</h2>
-      </div>
-      <div class="flex space-x-6 mt-6 md:mt-0 text-[11px] tracking-[0.25em] uppercase text-neutral-400">
-        <button onclick="filterProducts('all')" class="filter-btn text-[#c9a24b]">All</button>
-        <button onclick="filterProducts('outerwear')" class="filter-btn hover:text-white">Outerwear</button>
-        <button onclick="filterProducts('essentials')" class="filter-btn hover:text-white">Heavy Jersey</button>
-        <button onclick="filterProducts('objects')" class="filter-btn hover:text-white">Objects</button>
-      </div>
-    </div>
-
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-      <!-- Products injected cleanly via JS below -->
-    </div>
-  </section>
-
-  <!-- ATELIER / BRAND PHILOSOPHY -->
-  <section id="manifesto" class="bg-[#090909] border-y border-white/5 py-28 px-6">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-      <div class="aspect-[4/5] bg-[#111] border border-gold-subtle overflow-hidden relative">
-        <img src="https://unsplash.com"
-             alt="Avant-garde monochrome tailoring" class="w-full h-full object-cover grayscale contrast-125 opacity-80" />
-        <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-2 border border-gold-subtle text-[10px] tracking-[0.3em] uppercase text-[#c9a24b]">
-          520 GSM Loopback & Bullion Crest
-        </div>
-      </div>
-      <div>
-        <span class="text-[10px] tracking-[0.38em] uppercase text-[#c9a24b]">The Crest & Craft</span>
-        <h3 class="text-2xl md:text-3xl font-extralight tracking-[0.18em] uppercase mt-3 mb-6 leading-snug">
-          Engineered Like Sculpture, Worn Like Armor.
-        </h3>
-        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
-          Every VACHEY garment is cut with sharp architectural lines that echo the winged V emblem. We reject disposable seasonal trends in favor of numbered, small-batch runs featuring high-density satin embroidery and custom matte hardware.
-        </p>
-        <ul class="space-y-3 text-xs tracking-[0.2em] uppercase text-neutral-300 border-t border-white/10 pt-6">
-          <li class="flex justify-between"><span>Fabric Weight</span><span class="text-[#c9a24b]">480–560 GSM Organic Cotton</span></li>
-          <li class="flex justify-between"><span>Emblem Execution</span><span class="text-[#c9a24b]">Metallic Satin-Stitch & Foil</span></li>
-          <li class="flex justify-between"><span>Edition Size</span><span class="text-[#c9a24b]">Numbered Limited Run</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVATE CLIENTELE / NEWSLETTER -->
-  <section id="atelier" class="max-w-3xl mx-auto px-6 py-24 text-center">
-    <span class="text-[10px] tracking-[0.4em] uppercase text-[#c9a24b]">Private Access</span>
-    <h2 class="text-2xl md:text-3xl font-extralight tracking-[0.22em] uppercase mt-3 mb-4">
-      Enter the VACHEY Registry
-    </h2>
-    <p class="text-xs md:text-sm font-light text-neutral-400 tracking-wider mb-8">
-      Receive private invitations to capsule drops, atelier appointments, and numbered archive releases before public access.
-    </p>
-    <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row max-w-md mx-auto gap-3">
-      <input type="email" required placeholder="ENTER YOUR EMAIL"
-             class="flex-1 bg-[#0d0d0d] border border-white/15 px-5 py-4 text-xs tracking-[0.2em] text-white focus:outline-none focus:border-[#c9a24b]" />
-      <button type="submit" class="btn-luxury px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-[#f3d78a]">
-        Request Access
-      </button>
-    </form>
-    <p id="subscribe-msg" class="text-[11px] tracking-[0.25em] uppercase text-[#c9a24b] mt-4 hidden">
-      You are registered with Maison Vachey.
-    </p>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-14 px-6 bg-[#030303] text-[11px] tracking-[0.25em] uppercase text-neutral-500">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="text-gold-gradient text-base tracking-[0.45em]">VACHEY</div>
-      <div class="flex space-x-8">
-        <a href="#" class="hover:text-neutral-300">Shipping & Returns</a>
-        <a href="#" class="hover:text-neutral-300">Garment Care</a>
-        <a href="#" class="hover:text-neutral-300">Instagram</a>
-      </div>
-      <div>© 2026 VACHEY. All Rights Reserved.</div>
-    </div>
-  </footer>
-
-  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#090909] border-l border-gold-subtle p-8 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between pb-6 border-b border-white/10">
-          <h3 class="text-sm tracking-[0.3em] uppercase text-[#c9a24b]">Your Selection</h3>
-          <button onclick="toggleCart()" class="text-xs tracking-[0.25em] uppercase text-neutral-400 hover:text-white">Close ✕</button>
-        </div>
-        <div id="cart-items" class="py-6 space-y-6 max-h-[60vh] overflow-y-auto">
-          <p class="text-xs tracking-[0.2em] uppercase text-neutral-500">Your bag is currently empty.</p>
-        </div>
-      </div>
-
-      <div class="border-t border-white/10 pt-6">
-        <div class="flex justify-between text-xs tracking-[0.25em] uppercase mb-6">
-          <span class="text-neutral-400">Subtotal</span>
-          <span id="cart-total" class="text-white">$0 USD</span>
-        </div>
-        <button onclick="checkoutNotice()" class="w-full btn-luxury py-4 text-[11px] tracking-[0.32em] uppercase text-[#f3d78a]">
-          Proceed to Checkout
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const products = [
-      {
-        id: 1,
-        name: "V-Crest Boxy Heavy Tee",
-        category: "essentials",
-        price: 240,
-        detail: "520 GSM Obsidian Cotton • Gold Chest Embroidery",
-        image: "https://unsplash.com"
-      },
-      {
-        id: 2,
-        name: "Sculpted Wing Bomber",
-        category: "outerwear",
-        price: 890,
-        detail: "Japanese Matte Nylon • Back Gold Bullion Crest",
-        image: "https://unsplash.com"
-      },
-      {
-        id: 3,
-        name: "Architectural Structured Tote",
-        category: "objects",
-        price: 460,
-        detail: "Heavy Waxed Canvas & Full-Grain Calfskin Trim",
-        image: "https://unsplash.com"
-      },
-      {
-        id: 4,
-        name: "Monolith Drop-Shoulder Hoodie",
-        category: "essentials",
-        price: 380,
-        detail: "560 GSM Loopback Terry • Tonal Gold Sleeve Mark",
-        image: "https://unsplash.com"
-      },
-      {
-        id: 5,
-        name: "Draped Wool Trench Coat",
-        category: "outerwear",
-        price: 1250,
-        detail: "Italian Virgin Wool • Concealed Placket",
-        image: "https://unsplash.com"
-      },
-      {
-        id: 6,
-        name: "Vachey Atelier Cap",
-        category: "objects",
-        price: 165,
-        detail: "Brushed Bull Denim • 3D Gold Wing Embroidery",
-        image: "https://unsplash.com"
-      }
-    ];
-
-    let cart = [];
-
-    function renderProducts(filter = 'all') {
-      const grid = document.getElementById('product-grid');
-      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-      grid.innerHTML = filtered.map(p => `
-        <div class="garment-card group bg-[#090909] border border-white/5 hover:border-gold-subtle transition duration-500 flex flex-col justify-between">
-          <div>
-            <div class="aspect-[4/5] overflow-hidden bg-[#111] relative">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover grayscale contrast-115" />
-            </div>
-            <div class="p-6">
-              <div class="flex justify-between items-start gap-4">
-                <h3 class="text-xs tracking-[0.22em] uppercase text-white font-normal">${p.name}</h3>
-                <span class="text-xs tracking-[0.15em] text-[#c9a24b]">$${p.price}</span>
-              </div>
-              <p class="text-[11px] font-light text-neutral-500 mt-2 tracking-wider">${p.detail}</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6">
-            <button onclick="addToCart(${p.id})" class="w-full py-3 border border-white/15 hover:border-[#c9a24b] hover:text-[#c9a24b] text-[10px] tracking-[0.3em] uppercase transition">
-              Add to Bag
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterProducts(cat) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('text-[#c9a24b]'));
-      event.target.classList.add('text-[#c9a24b]');
-      renderProducts(cat);
-    }
-
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      cart.push(item);
-      updateCartUI();
-      toggleCart(true);
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      document.getElementById('cart-count').innerText = cart.length;
-      const container = document.getElementById('cart-items');
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
-      document.getElementById('cart-total').innerText = `$${total} USD`;
-
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-xs tracking-[0.2em] uppercase text-neutral-500">Your bag is currently empty.</p>`;
-        return;
-      }
-
-      container.innerHTML = cart.map((item, idx) => `
-        <div class="flex justify-between items-center border-b border-white/10 pb-4">
-          <div>
-            <h4 class="text-xs tracking-[0.2em] uppercase text-white">${item.name}</h4>
-            <p class="text-[11px] text-[#c9a24b] mt-1">$${item.price} USD</p>
-          </div>
-          <button onclick="removeFromCart(${idx})" class="text-[10px] tracking-[0.2em] uppercase text-neutral-500 hover:text-white">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    function toggleCart(forceOpen = false) {
-      const drawer = document.getElementById('cart-drawer');
-      if (forceOpen) drawer.classList.remove('hidden');
-      else drawer.classList.toggle('hidden');
-    }
-
-    function handleSubscribe(e) {
-      e.preventDefault();
-      document.getElementById('subscribe-msg').classList.remove('hidden');
-      e.target.reset();
-    }
-
-    function checkoutNotice() {
-      if (cart.length === 0) return;
-      alert("Connect Stripe or Shopify Buy Button here to accept live credit card & Apple Pay orders.");
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>VACHEY — The Standard Is Higher</title>
+<meta name="description" content="Vachey. A sharper edit of modern essentials.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#090909;--ink:#171717;--white:#f4f2ed;--paper:#e9e6df;--grey:#a8a49c;--line:#343434;--accent:#c6a46d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:"DM Sans",sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}
+.topline{background:var(--accent);color:#111;text-align:center;padding:9px 12px;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.header{height:84px;padding:0 5.5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #292929;background:#090909;position:sticky;top:0;z-index:30}
+.nav{display:flex;gap:27px}.nav a,.utility{font-size:9px;letter-spacing:.19em;text-transform:uppercase;text-decoration:none;color:#d4d1ca}.nav a:hover,.utility:hover{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.monogram{width:39px;height:39px;border:1px solid var(--accent);display:grid;place-items:center;font:29px "Playfair Display";color:var(--accent);transform:rotate(45deg)}.monogram span{transform:rotate(-45deg)}.brandname{font:18px "DM Sans";font-weight:700;letter-spacing:.34em}
+.right{justify-self:end;display:flex;align-items:center;gap:20px}.utility{border:0;background:none}.bag{border:1px solid #5b5141;padding:10px 14px;color:var(--white);font-size:9px;letter-spacing:.17em;text-transform:uppercase;background:transparent}.bag b{color:var(--accent);margin-left:8px}
+.hero{min-height:670px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#242321}.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.47) 52%,rgba(0,0,0,.08) 100%),url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90") center 35%/cover;filter:saturate(.55)}.hero-content{position:relative;z-index:1;padding:0 8% 83px;max-width:920px}.eyebrow{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font:clamp(64px,10vw,142px)/.87 "DM Sans";font-weight:800;letter-spacing:-.085em;text-transform:uppercase;margin:25px 0 24px}.hero h1 em{font:italic 500 .88em "Playfair Display";letter-spacing:-.06em;text-transform:none;color:var(--accent)}.hero p{max-width:410px;color:#d2cec6;font-size:12px;line-height:1.9}.cta{display:inline-flex;align-items:center;gap:30px;background:var(--accent);color:#111;text-decoration:none;padding:17px 22px;margin-top:23px;font-size:9px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;border:1px solid var(--accent);transition:.2s}.cta:hover{background:transparent;color:var(--accent)}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;white-space:nowrap;overflow:hidden;color:#b9b4aa;font-size:9px;letter-spacing:.25em;text-transform:uppercase}.marquee span{padding:0 35px}.marquee b{color:var(--accent);font-size:14px}
+.section{padding:92px 6%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:34px}.eyebrow.dark{color:var(--accent)}h2{font-size:clamp(39px,5vw,68px);font-weight:800;letter-spacing:-.07em;text-transform:uppercase;line-height:.95;margin:13px 0 0}.view{font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:8px}
+.categories{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}.cat{height:420px;position:relative;overflow:hidden;background:#292724;text-decoration:none}.cat:first-child{height:510px;grid-row:span 2}.cat img{width:100%;height:100%;object-fit:cover;filter:grayscale(70%);transition:.7s}.cat:hover img{transform:scale(1.05);filter:grayscale(15%)}.cat:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}.cattext{position:absolute;z-index:1;bottom:24px;left:25px}.cattext small{font-size:8px;color:var(--accent);letter-spacing:.23em;text-transform:uppercase}.cattext h3{font:34px "DM Sans";font-weight:800;letter-spacing:-.06em;text-transform:uppercase;margin:8px 0}
+.shop{background:var(--paper);color:var(--ink)}.shop .view{color:var(--ink)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.filter{border:1px solid #c7c1b7;background:transparent;padding:10px 15px;color:#37342f;font-size:9px;letter-spacing:.14em;text-transform:uppercase}.filter.active,.filter:hover{background:var(--black);color:white;border-color:var(--black)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 14px}.product-photo{height:340px;position:relative;overflow:hidden;background:#d5d0c7}.product-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:.6s}.product:hover img{transform:scale(1.04);filter:saturate(1)}.tag{position:absolute;top:13px;left:13px;background:var(--black);color:white;padding:8px 10px;font-size:8px;letter-spacing:.16em;text-transform:uppercase}.add{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:var(--accent);color:#111;padding:14px;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.2s}.product:hover .add,.add:focus{opacity:1;transform:none}.product h3{font:21px "Playfair Display";font-weight:500;margin:13px 0 5px}.product p{font-size:10px;color:#77736c;margin:0 0 9px;line-height:1.6}.price{font-size:11px;font-weight:800}.sample{font-size:8px;color:#987b50;letter-spacing:.15em;margin-left:8px}
+.statement{min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;padding:75px 8%;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.78)),url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85") center/cover}.statement h2{font-size:clamp(42px,7vw,88px);max-width:1000px}.statement h2 span{color:var(--accent);font:italic 500 1em "Playfair Display";text-transform:none;letter-spacing:-.04em}.statement p{font-size:11px;letter-spacing:.08em;color:#d0cbc1;margin-top:24px}
+.newsletter{padding:80px 20px;text-align:center;background:#c6a46d;color:#111}.newsletter .eyebrow{color:#3c3020}.newsletter h2{font-size:clamp(34px,4vw,54px)}.newsletter p{font-size:11px}.signup{display:flex;max-width:440px;margin:24px auto 0}.signup input{flex:1;min-width:0;background:transparent;border:1px solid #756043;padding:15px;color:#111}.signup button{background:#111;color:white;border:1px solid #111;padding:0 20px;font-size:9px;letter-spacing:.16em;font-weight:700}
+.footer{padding:50px 6% 23px;background:#080808}.footmain{display:flex;justify-content:space-between;gap:35px;flex-wrap:wrap}.footbrand{font-size:21px;font-weight:800;letter-spacing:.3em}.footdesc{max-width:320px;color:#8e8980;font-size:10px;line-height:1.9}.footlinks{display:flex;gap:22px;flex-wrap:wrap}.footlinks a{font-size:9px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#c8c2b8}.copy{border-top:1px solid #292929;margin-top:36px;padding-top:18px;color:#777168;font-size:8px;letter-spacing:.16em}
+.scrim{position:fixed;inset:0;background:#0009;z-index:50;opacity:0;pointer-events:none;transition:.25s}.scrim.show{opacity:1;pointer-events:auto}.cart{position:fixed;z-index:60;right:0;top:0;width:min(420px,100%);height:100%;background:var(--paper);color:var(--ink);padding:25px;display:flex;flex-direction:column;transform:translateX(105%);transition:.3s}.cart.show{transform:none}.carthead{display:flex;justify-content:space-between;border-bottom:1px solid #ccc;padding-bottom:17px}.carthead h2{font:27px "Playfair Display";letter-spacing:0;text-transform:none}.close{border:0;background:none;font-size:25px}.lines{flex:1;overflow:auto}.line{display:grid;grid-template-columns:75px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid #d3cec4}.line img{width:75px;height:85px;object-fit:cover}.line h4{font:16px "Playfair Display";font-weight:500;margin:4px 0}.line small{font-size:10px;color:#777}.qty{display:flex;gap:9px;align-items:center;margin-top:9px}.qty button{width:23px;height:23px;background:none;border:1px solid #c8c1b7}.remove{border:0;background:none;font-size:8px;text-transform:uppercase}.cartbottom{border-top:1px solid #c8c1b7;padding-top:17px}.total{display:flex;justify-content:space-between;font-size:12px}.cartbottom p{font-size:9px;line-height:1.7;color:#777}.checkout{width:100%;padding:16px;background:#111;color:white;border:0;font-size:9px;letter-spacing:.17em;text-transform:uppercase}.notice{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#111;color:white;padding:12px 18px;z-index:100;font-size:10px;transition:.2s}.notice.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.categories{grid-template-columns:1fr 1fr}.cat:first-child{grid-row:auto;height:420px}.products{grid-template-columns:repeat(2,1fr)}.product-photo{height:300px}}
+@media(max-width:620px){.header{height:70px;padding:0 4%}.nav{display:none}.brandname{font-size:14px}.monogram{width:32px;height:32px;font-size:24px}.right{gap:9px}.hero{min-height:590px}.hero-content{padding:0 7% 60px}.hero h1{font-size:64px}.section{padding:65px 5%}.section-head{align-items:flex-start;gap:15px;flex-direction:column}.categories{gap:8px}.cat,.cat:first-child{height:260px}.cattext{left:14px;bottom:15px}.cattext h3{font-size:23px}.products{gap:18px 10px}.product-photo{height:220px}.add{opacity:1;transform:none;left:7px;right:7px;bottom:7px;padding:11px}.product h3{font-size:17px}.statement{min-height:350px}.footlinks{gap:13px}}
+</style></head>
+<body>
+<div class="topline">VACHEY / THE NEW STANDARD IN EVERYDAY DISCOVERY</div>
+<header class="header"><nav class="nav"><a href="#collections">Collections</a><a href="#shop">Shop</a></nav><a class="brand" href="#"><span class="monogram"><span>V</span></span><span class="brandname">VACHEY</span></a><div class="right"><a class="utility" href="#about">Our point of view</a><button class="bag" onclick="openCart()">Bag <b id="count">0</b></button></div></header>
+<main>
+<section class="hero"><div class="hero-bg"></div><div class="hero-content"><div class="eyebrow">Independent edit · Canada / USA</div><h1>THE ART<br>OF <em>better.</em></h1><p>A sharper edit of modern essentials. Distinctive pieces, considered details and everyday objects selected with intention.</p><a class="cta" href="#shop">Explore the collection <span>↗</span></a></div></section>
+<div class="marquee"><span>VACHEY — A HIGHER EVERYDAY STANDARD</span><b>✳</b><span>CONSIDERED FINDS / DISTINCTIVE DESIGN</span><b>✳</b><span>CANADA & UNITED STATES</span></div>
+<section class="section" id="collections"><div class="section-head"><div><div class="eyebrow">The Vachey edit</div><h2>Choose your<br>territory.</h2></div><a class="view" href="#shop">Explore all categories ↗</a></div><div class="categories">
+<a class="cat" href="#shop" data-jump="Fashion"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85" alt="Fashion"><div class="cattext"><small>01 / Wear</small><h3>Style &<br>Accessories</h3></div></a>
+<a class="cat" href="#shop" data-jump="Home"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Home"><div class="cattext"><small>02 / Live</small><h3>Home & Living</h3></div></a>
+<a class="cat" href="#shop" data-jump="Technology"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85" alt="Technology"><div class="cattext"><small>03 / Connect</small><h3>Technology</h3></div></a>
+<a class="cat" href="#shop" data-jump="Beauty"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85" alt="Beauty"><div class="cattext"><small>04 / Care</small><h3>Beauty & Care</h3></div></a>
+</div></section>
+<section class="section shop" id="shop"><div class="section-head"><div><div class="eyebrow dark">The first collection · Sample edit</div><h2>Selected.<br>Not ordinary.</h2></div><a class="view" href="#shop">Browse the edit ↗</a></div><div class="filters"><button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Fashion">Style</button><button class="filter" data-filter="Home">Home</button><button class="filter" data-filter="Technology">Technology</button><button class="filter" data-filter="Beauty">Beauty</button></div><div class="products" id="products"></div></section>
+<section class="statement" id="about"><div><div class="eyebrow">The Vachey point of view</div><h2>Less ordinary.<br><span>More considered.</span></h2><p>GOOD DESIGN. USEFUL FINDS. A MORE DISTINCTIVE EVERYDAY.</p></div></section>
+<section class="newsletter"><div class="eyebrow">First access</div><h2>Be in the know.</h2><p>Get the first word on new collections and the Vachey launch.</p><form class="signup" id="signup"><input type="email" placeholder="Email address" required aria-label="Email address"><button>JOIN THE LIST ↗</button></form><p id="signupMsg" aria-live="polite"></p></section>
+</main><footer class="footer"><div class="footmain"><div><div class="footbrand">VACHEY</div><p class="footdesc">A sharper edit of modern essentials. Built in Canada for customers across Canada and the United States.</p></div><div class="footlinks"><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#about">About</a><a href="mailto:hello@vachey.com">Contact</a></div></div><div class="copy">© <span id="year"></span> VACHEY · DEVELOPMENT PREVIEW · SAMPLE PRODUCTS ONLY</div></footer>
+<div class="scrim" id="scrim" onclick="closeCart()"></div><aside class="cart" id="cart"><div class="carthead"><h2>Your bag <span id="bagqty"></span></h2><button class="close" onclick="closeCart()">×</button></div><div class="lines" id="lines"></div><div class="cartbottom"><div class="total"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><p>Sample products only. Payment and order processing are not enabled in this preview.</p><button class="checkout" onclick="checkout()">Checkout preview</button></div></aside><div class="notice" id="notice"></div>
+<script>
+const products=[
+[1,"Structured Everyday Tote","Fashion",89,"EDITOR'S PICK","https://images.unsplash.com/photo-159087568?auto=format&fit=crop&w=900&q=85","A versatile carryall with a clean silhouette."],
+[2,"Sculptural Table Lamp","Home",119,"DESIGN OBJECT","https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85","Ambient lighting with a sculptural profile."],
+[3,"Studio Wireless Headphones","Technology",129,"FEATURED","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85","A streamlined everyday audio companion."],
+[4,"Daily Ritual Skincare Set","Beauty",64,"THE EDIT","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85","A sample self-care set for a simple routine."],
+[5,"Minimalist Sunglasses","Fashion",49,"NEW ARRIVAL","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85","An understated finishing touch."],
+[6,"Ceramic Form Vase","Home",42,"DESIGN OBJECT","https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85","A decorative accent with an organic form."],
+[7,"Wireless Earbuds","Technology",79,"EVERYDAY TECH","https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85","Compact everyday listening."],
+[8,"Essential Beauty Organiser","Beauty",36,"THE EDIT","https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85","A neat home for everyday essentials."]
+];
+let cart=JSON.parse(localStorage.getItem("vachey-elite-cart")||"{}");const money=n=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
+function render(f="All"){let list=f==="All"?products:products.filter(p=>p[2]===f);document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-photo"><img src="${p[5]}" alt="${p[1]}" loading="lazy"><span class="tag">${p[4]}</span><button class="add" onclick="add(${p[0]})">Add to bag +</button></div><h3>${p[1]}</h3><p>${p[6]}</p><span class="price">${money(p[3])}</span><span class="sample">SAMPLE</span></article>`).join("")}
+function save(){localStorage.setItem("vachey-elite-cart",JSON.stringify(cart))}
+function add(id){cart[id]=(cart[id]||0)+1;save();draw();toast("Added to bag")}
+function draw(){let entries=Object.entries(cart),qty=entries.reduce((s,e)=>s+e[1],0),total=entries.reduce((s,[id,q])=>s+products.find(p=>p[0]==id)[3]*q,0);document.getElementById("count").textContent=qty;document.getElementById("bagqty").textContent=qty?`(${qty})`:"";document.getElementById("subtotal").textContent=money(total);document.getElementById("lines").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x[0]==id);return `<div class="line"><img src="${p[5]}" alt=""><div><h4>${p[1]}</h4><small>${money(p[3])}</small><div class="qty"><button onclick="change(${id},-1)">−</button>${q}<button onclick="change(${id},1)">+</button></div></div><button class="remove" onclick="change(${id},-${q})">Remove</button></div>`}).join(""):'<p style="font-size:12px;color:#777">Your bag is currently empty.</p>';document.querySelector(".checkout").disabled=!qty}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();draw()}
+function openCart(){document.getElementById("cart").classList.add("show");document.getElementById("scrim").classList.add("show")}function closeCart(){document.getElementById("cart").classList.remove("show");document.getElementById("scrim").classList.remove("show")}
+function checkout(){if(Object.keys(cart).length)alert("Development preview only. No order or payment will be created.")}
+function toast(t){let n=document.getElementById("notice");n.textContent=t;n.classList.add("show");setTimeout(()=>n.classList.remove("show"),1700)}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.filter)});
+document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===a.dataset.jump));render(a.dataset.jump)});
+document.getElementById("signup").onsubmit=e=>{e.preventDefault();document.getElementById("signupMsg").textContent="Thanks. Newsletter signup will be connected before launch.";e.target.reset()};
+document.getElementById("year").textContent=new Date().getFullYear();render();draw();
+</script></body></html>
